@@ -222,9 +222,10 @@ GameObject:
   - component: {fileID: 421936636}
   - component: {fileID: 421936638}
   - component: {fileID: 421936639}
-  - component: {fileID: 421936640}
   - component: {fileID: 421936641}
   - component: {fileID: 421936642}
+  - component: {fileID: 421936640}
+  - component: {fileID: 421936643}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -392,6 +393,26 @@ PlatformEffector2D:
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
+--- !u!114 &421936643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421936635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b3d60493da041ef87d6224322dc3c17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolController
+  equipAxeAction: {fileID: 638708104495289203, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  equipPickaxeAction: {fileID: 8599257075559326522, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  equipSwordAction: {fileID: 4047907613009315925, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  useToolAction: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  equippedTool: {fileID: 0}
+  axe: {fileID: 11400000, guid: befea3db2f2d9c643aa0ebf84613c829, type: 2}
+  pickaxe: {fileID: 11400000, guid: d12e99f02c744b840b40c51c6d03dfaa, type: 2}
+  sword: {fileID: 11400000, guid: 2a600c5eea45bf140b8ed60c99afaf4e, type: 2}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
