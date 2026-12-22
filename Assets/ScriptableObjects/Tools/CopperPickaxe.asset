@@ -15,6 +15,8 @@ MonoBehaviour:
   toolName: Copper Pickaxe
   toolType: 1
   damage: 3
-  useCooldown: 0.6
+  useCooldown: 0.8
   range: 2
   power: 15
+  toolSprite: {fileID: 4715836015345518209, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
+  flipX: 0
