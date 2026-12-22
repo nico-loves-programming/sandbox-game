@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,7 +18,15 @@ public class ToolController : MonoBehaviour
     [SerializeField] private ToolData pickaxe;
     [SerializeField] private ToolData sword;
 
+    [Header("Tool Visual")]
+    [SerializeField] private ToolVisual toolVisual;
+
+    [Header("Tool Animation")]
+    [SerializeField] private Animator toolAnimator;
+
     private float nextUseTime;
+    private bool isSwinging;
+    private bool isUseHeld;
 
     public ToolData EquippedTool => equippedTool;
 
@@ -28,7 +37,8 @@ public class ToolController : MonoBehaviour
         equipPickaxeAction.action.Enable();
         equipSwordAction.action.Enable();
 
-        useToolAction.action.performed += OnUseToolPerfomed;
+        useToolAction.action.performed += OnUseToolPerformed;
+        useToolAction.action.canceled += OnUseToolCanceled;
         equipAxeAction.action.performed += OnEquipAxe;
         equipPickaxeAction.action.performed += OnEquipPickaxe;
         equipSwordAction.action.performed += OnEquipSword;
@@ -36,15 +46,30 @@ public class ToolController : MonoBehaviour
 
     private void OnDisable()
     {
+        useToolAction.action.performed -= OnUseToolPerformed;
+        useToolAction.action.canceled -= OnUseToolCanceled;
+        equipAxeAction.action.performed -= OnEquipAxe;
+        equipPickaxeAction.action.performed -= OnEquipPickaxe;
+        equipSwordAction.action.performed -= OnEquipSword;
+
         useToolAction.action.Disable();
         equipAxeAction.action.Disable();
         equipPickaxeAction.action.Disable();
         equipSwordAction.action.Disable();
 
-        useToolAction.action.performed -= OnUseToolPerfomed;
-        equipAxeAction.action.performed -= OnEquipAxe;
-        equipPickaxeAction.action.performed -= OnEquipPickaxe;
-        equipSwordAction.action.performed -= OnEquipSword;
+        isSwinging = false;
+        toolVisual.HideTool();
+    }
+
+    private void OnUseToolPerformed(InputAction.CallbackContext ctx)
+    {
+        isUseHeld = true;
+        UseTool();
+    }
+
+    private void OnUseToolCanceled(InputAction.CallbackContext ctx)
+    {
+        isUseHeld = false;
     }
 
     private void OnEquipAxe(InputAction.CallbackContext ctx)
@@ -62,8 +87,12 @@ public class ToolController : MonoBehaviour
         EquipTool(sword);
     }
 
-    private void OnUseToolPerfomed(InputAction.CallbackContext ctx)
+    private void Update()
     {
+        if (!isUseHeld) return;
+        if (isSwinging) return;
+        if (Time.time < nextUseTime) return;
+
         UseTool();
     }
 
@@ -72,6 +101,7 @@ public class ToolController : MonoBehaviour
         if (tool == null) return;
 
         equippedTool = tool;
+        toolVisual.SetTool(equippedTool);
 
         Debug.Log($"Equipped {equippedTool.toolName}");
     }
@@ -79,11 +109,23 @@ public class ToolController : MonoBehaviour
     public void UseTool()
     {
         if (equippedTool == null) return;
-
+        if (!isUseHeld) return;
+        if (isSwinging) return;
         if (Time.time < nextUseTime) return;
 
+        isSwinging = true;
         nextUseTime = Time.time + equippedTool.useCooldown;
 
+        toolVisual.ShowTool();
+        toolAnimator.ResetTrigger("Swing");
+        toolAnimator.SetTrigger("Swing");
+
         Debug.Log($"Using {equippedTool.toolName} ({equippedTool.toolType})");
+    }
+
+    public void OnSwingFinished()
+    {
+        isSwinging = false;
+        toolVisual.HideTool();
     }
 }

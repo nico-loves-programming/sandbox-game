@@ -19,4 +19,8 @@ public class ToolData : ScriptableObject
     public float useCooldown;
     public float range;
     public int power;
+
+    [Header("Visual")]
+    public Sprite toolSprite;
+    public bool flipX;
 }
