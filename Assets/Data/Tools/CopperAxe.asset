@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   toolName: Copper Axe
   toolType: 0
-  damage: 5
+  damage: 1
   useCooldown: 0.8
   range: 2
-  power: 10
+  power: 1
   toolSprite: {fileID: 8649954989477895397, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
   flipX: 1

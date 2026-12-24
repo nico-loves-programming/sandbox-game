@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -128,4 +127,28 @@ public class ToolController : MonoBehaviour
         isSwinging = false;
         toolVisual.HideTool();
     }
+
+
+    public void OnToolHit()
+    {
+        if (equippedTool == null) return;
+
+        Vector2 hitPosition = transform.position;
+
+        float direction = transform.localScale.x >= 0 ? 1f : -1f;
+
+        hitPosition += Vector2.right * direction * equippedTool.range;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(hitPosition, 0.5f);
+
+        foreach (Collider2D hit in hits)
+        {
+            ResourceNode resourceNode = hit.GetComponent<ResourceNode>();
+
+            if (resourceNode == null) continue;
+
+            resourceNode.TakeDamage(equippedTool);
+        }
+    }
+
 }
