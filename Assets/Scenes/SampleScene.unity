@@ -7140,6 +7140,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
       insertIndex: -1
       addedObject: {fileID: 163237394901079243}
+    - targetCorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 163237394901079245}
+    - targetCorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 163237394901079244}
   m_SourcePrefab: {fileID: 100100000, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
 --- !u!1 &163237394901079235 stripped
 GameObject:
@@ -7171,6 +7177,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   slotCount: 50
+--- !u!114 &163237394901079244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163237394901079235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eda49b04c94429abf8dc8dfd3197451, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStartingInventory
+  inventory: {fileID: 163237394901079243}
+  sword: {fileID: 11400000, guid: 31b7070dc941cbe448fb216f1e3352f5, type: 2}
+  pickaxe: {fileID: 11400000, guid: a4ee80aee8023d44ab37dbab9b3b1701, type: 2}
+  axe: {fileID: 11400000, guid: 7a3c4f9c6e92fc44b9b9297dc454ea8a, type: 2}
+--- !u!114 &163237394901079245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163237394901079235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2629e375eefd4da18294e5b7e2947c46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryToolEquipper
+  inventory: {fileID: 163237394901079243}
+  toolController: {fileID: 421936643}
 --- !u!1001 &3231017288363335292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7257,6 +7293,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1931817500}
     m_Modifications:
+    - target: {fileID: 1370544515644597088, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683399867698723743, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -19.6528
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683399867698723743, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -21.7435
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683399867698723743, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683399867698723743, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2989184498487731189, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
       propertyPath: m_Name
       value: InventorySlot
@@ -7340,6 +7396,14 @@ PrefabInstance:
     - target: {fileID: 4709836360443400367, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8840613738774185806, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_fontSize
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8840613738774185806, guid: a99e7b1f2880b42448297224b34052fa, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

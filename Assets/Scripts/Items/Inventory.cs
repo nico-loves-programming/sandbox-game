@@ -97,4 +97,21 @@ public class Inventory : MonoBehaviour
 
         return total;
     }
+
+    public bool TrySetItemInSlot(int slotIndex, ItemData itemData, int amount = 1)
+    {
+        if (itemData == null || amount <= 0) return false;
+        if (slotIndex < 0 || slotIndex >= slots.Count) return false;
+        if (amount > itemData.maxStackSize) return false;
+
+        InventorySlot slot = slots[slotIndex];
+
+        if (!slot.IsEmpty) return false;
+
+        slot.AddItem(itemData, amount);
+
+        OnInventoryChanged?.Invoke();
+
+        return true;
+    }
 }

@@ -537,7 +537,7 @@
                 {
                     "name": "",
                     "id": "356a0152-e2d5-470a-bb45-dc439fcc5fca",
-                    "path": "<Keyboard>/1",
+                    "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -548,7 +548,7 @@
                 {
                     "name": "",
                     "id": "8941d74f-a3cd-45c0-9559-8688ed45282c",
-                    "path": "<Keyboard>/3",
+                    "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

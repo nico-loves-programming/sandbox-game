@@ -12,4 +12,7 @@ public class ItemData : ScriptableObject
     [Header("Stacking")]
     [Min(1)]
     public int maxStackSize = 999;
+
+    [Header("Tool")]
+    public ToolData toolData;
 }
