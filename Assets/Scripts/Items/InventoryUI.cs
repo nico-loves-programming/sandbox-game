@@ -6,6 +6,16 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private InventorySlotUI[] slotUIs;
 
+    private const int InventoryStartIndex = 10;
+
+    private void OnEnable()
+    {
+        if (inventory != null)
+        {
+            inventory.OnInventoryChanged += RefreshUI;
+        }
+    }
+
     private void Start()
     {
         if (inventory == null)
@@ -14,18 +24,21 @@ public class InventoryUI : MonoBehaviour
             return;
         }
 
-        if (slotUIs.Length != inventory.Slots.Count)
+        if (slotUIs.Length != 40)
         {
-            Debug.LogError("Inventory slot count and UI slot count do not match.");
+            Debug.LogError("Inventory UI must contain exactly 40 slots.");
             return;
         }
 
-        inventory.OnInventoryChanged += RefreshUI;
+        for (int i = 0; i < slotUIs.Length; i++)
+        {
+            slotUIs[i].SetHotkey("");
+        }
 
         RefreshUI();
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         if (inventory != null)
         {
@@ -35,9 +48,16 @@ public class InventoryUI : MonoBehaviour
 
     private void RefreshUI()
     {
-        for (int i = 0; i < inventory.Slots.Count; i++)
+        if (inventory == null)
         {
-            slotUIs[i].UpdateSlot(inventory.Slots[i]);
+            return;
+        }
+
+        for (int i = 0; i < slotUIs.Length; i++)
+        {
+            int inventoryIndex = InventoryStartIndex + i;
+
+            slotUIs[i].UpdateSlot(inventory.Slots[inventoryIndex]);
         }
     }
 }
