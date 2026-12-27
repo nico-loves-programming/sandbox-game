@@ -44,4 +44,9 @@ public class ItemDrop : MonoBehaviour
     {
         return amount;
     }
+
+    public void SetAmount(int newAmount)
+    {
+        amount = newAmount;
+    }
 }

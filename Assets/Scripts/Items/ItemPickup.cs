@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 
-[RequireComponent(typeof(ItemCollection))]
+[RequireComponent(typeof(Inventory))]
 public class ItemPickup : MonoBehaviour
 {
-    private ItemCollection itemCollection;
+    private Inventory inventory;
 
     private void Awake()
     {
-        itemCollection = GetComponent<ItemCollection>();
+        inventory = GetComponent<Inventory>();
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -16,12 +16,9 @@ public class ItemPickup : MonoBehaviour
 
         if (itemDrop == null) return;
 
-        ItemData itemData = itemDrop.GetItemData();
+        int remaining = inventory.AddItem(itemDrop.GetItemData(), itemDrop.GetAmount());
 
-        if (itemData == null) return;
-
-        itemCollection.AddItem(itemData, itemDrop.GetAmount());
-
-        Destroy(itemDrop.gameObject);
+        if (remaining <= 0) Destroy(itemDrop.gameObject);
+        else itemDrop.SetAmount(remaining);
     }
 }
