@@ -4,9 +4,6 @@ using UnityEngine.InputSystem;
 public class ToolController : MonoBehaviour
 {
     [Header("Input Actions")]
-    [SerializeField] private InputActionReference equipAxeAction;
-    [SerializeField] private InputActionReference equipPickaxeAction;
-    [SerializeField] private InputActionReference equipSwordAction;
     [SerializeField] private InputActionReference useToolAction;
 
     [Header("Equipped Tool")]
@@ -32,29 +29,16 @@ public class ToolController : MonoBehaviour
     private void OnEnable()
     {
         useToolAction.action.Enable();
-        equipAxeAction.action.Enable();
-        equipPickaxeAction.action.Enable();
-        equipSwordAction.action.Enable();
 
         useToolAction.action.performed += OnUseToolPerformed;
         useToolAction.action.canceled += OnUseToolCanceled;
-        equipAxeAction.action.performed += OnEquipAxe;
-        equipPickaxeAction.action.performed += OnEquipPickaxe;
-        equipSwordAction.action.performed += OnEquipSword;
     }
 
     private void OnDisable()
     {
         useToolAction.action.performed -= OnUseToolPerformed;
         useToolAction.action.canceled -= OnUseToolCanceled;
-        equipAxeAction.action.performed -= OnEquipAxe;
-        equipPickaxeAction.action.performed -= OnEquipPickaxe;
-        equipSwordAction.action.performed -= OnEquipSword;
-
         useToolAction.action.Disable();
-        equipAxeAction.action.Disable();
-        equipPickaxeAction.action.Disable();
-        equipSwordAction.action.Disable();
 
         isSwinging = false;
         toolVisual.HideTool();
@@ -69,21 +53,6 @@ public class ToolController : MonoBehaviour
     private void OnUseToolCanceled(InputAction.CallbackContext ctx)
     {
         isUseHeld = false;
-    }
-
-    private void OnEquipAxe(InputAction.CallbackContext ctx)
-    {
-        EquipTool(axe);
-    }
-
-    private void OnEquipPickaxe(InputAction.CallbackContext ctx)
-    {
-        EquipTool(pickaxe);
-    }
-
-    private void OnEquipSword(InputAction.CallbackContext ctx)
-    {
-        EquipTool(sword);
     }
 
     private void Update()
