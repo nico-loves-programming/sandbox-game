@@ -128,7 +128,6 @@ public class ToolController : MonoBehaviour
         toolVisual.HideTool();
     }
 
-
     public void OnToolHit()
     {
         if (equippedTool == null) return;
@@ -151,4 +150,14 @@ public class ToolController : MonoBehaviour
         }
     }
 
+    public void UnequipTool()
+    {
+        equippedTool = null;
+        isUseHeld = false;
+        isSwinging = false;
+
+        toolVisual.HideTool();
+
+        Debug.Log("Unequipped tool");
+    }
 }
