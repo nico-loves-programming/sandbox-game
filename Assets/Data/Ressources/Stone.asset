@@ -16,3 +16,6 @@ MonoBehaviour:
   requiredToolType: 1
   requiredToolPower: 1
   maxHealth: 8
+  itemDropPrefab: {fileID: 6947228182125665189, guid: f73938caed2b6894585023f6b2560106, type: 3}
+  dropItem: {fileID: 11400000, guid: 89e8a9bb6b560d44796dad4d9bae2ff5, type: 2}
+  dropAmount: 5
