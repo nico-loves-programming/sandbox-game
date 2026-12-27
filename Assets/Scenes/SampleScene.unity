@@ -221,7 +221,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2224074020481556394, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
   m_PrefabInstance: {fileID: 163237394901079234}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 163237394901079235}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b3d60493da041ef87d6224322dc3c17, type: 3}
@@ -1147,8 +1147,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2902272754770703871, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1933555753}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 163237394901079237}
+    - targetCorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 163237394901079236}
   m_SourcePrefab: {fileID: 100100000, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+--- !u!1 &163237394901079235 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 200699237768654641, guid: 806505cf05e9c5f45938d1752ca28017, type: 3}
+  m_PrefabInstance: {fileID: 163237394901079234}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &163237394901079236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163237394901079235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79d927eaa484461c8ced2c68640d57b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+--- !u!114 &163237394901079237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163237394901079235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d454f0f3b583449eb7a8c2c37c409e46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemCollection
 --- !u!1001 &3231017288363335292
 PrefabInstance:
   m_ObjectHideFlags: 0

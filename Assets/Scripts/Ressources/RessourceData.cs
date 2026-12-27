@@ -12,4 +12,9 @@ public class ResourceData : ScriptableObject
 
     [Header("Properties")]
     public int maxHealth = 5;
+
+    [Header("Drops")]
+    public GameObject itemDropPrefab;
+    public ItemData dropItem;
+    public int dropAmount = 1;
 }

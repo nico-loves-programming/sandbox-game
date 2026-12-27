@@ -72,6 +72,9 @@ public class ResourceNode : MonoBehaviour
     private void DestroyResource()
     {
         Debug.Log($"{resourceData.resourceName} destroyed!");
+
+        ItemDropSpawner.Spawn(resourceData.itemDropPrefab, resourceData.dropItem, resourceData.dropAmount, transform.position);
+
         Destroy(gameObject);
     }
 }

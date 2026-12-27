@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: d2391c5159029d849ad7bd49ca2c9120
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1689785516962510966
+    second: Survival_items_0
+  - first:
+      213: -6829719977538392807
+    second: Survival_items_1
+  - first:
+      213: -8037019594802899124
+    second: Survival_items_2
+  - first:
+      213: -1930024568597079509
+    second: Survival_items_3
+  - first:
+      213: -749415474030721298
+    second: Survival_items_4
+  - first:
+      213: -3864316982660904627
+    second: Survival_items_5
+  - first:
+      213: -7979612937513287072
+    second: Survival_items_6
+  - first:
+      213: 2859939893528090255
+    second: Survival_items_7
+  - first:
+      213: 8330789148755582743
+    second: Survival_items_8
+  - first:
+      213: -3349276235894547985
+    second: Survival_items_9
+  - first:
+      213: -262168334354051166
+    second: Survival_items_10
+  - first:
+      213: 1684053204365526131
+    second: Survival_items_11
+  - first:
+      213: 3145583797235259401
+    second: Survival_items_12
+  - first:
+      213: 4672123712218921867
+    second: Survival_items_13
+  - first:
+      213: -7415566387304995097
+    second: Survival_items_14
+  - first:
+      213: -2388941833060253308
+    second: Survival_items_15
+  - first:
+      213: 3387088557897724259
+    second: Survival_items_16
+  - first:
+      213: 5175246797384713207
+    second: Survival_items_17
+  - first:
+      213: -4402615764849147108
+    second: Survival_items_18
+  - first:
+      213: 7282582117764440247
+    second: Survival_items_19
+  - first:
+      213: -5816854561058411703
+    second: Survival_items_20
+  - first:
+      213: -1988056569333896624
+    second: Survival_items_21
+  - first:
+      213: 4065297423859719404
+    second: Survival_items_22
+  - first:
+      213: -3990792993470957854
+    second: Survival_items_23
+  - first:
+      213: -7570582554661075579
+    second: Survival_items_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Survival_items_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 649
+        width: 142
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8789d2760dac88e0800000000000000
+      internalID: -1689785516962510966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_1
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 659
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d6f67add5f731a0800000000000000
+      internalID: -6829719977538392807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_2
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 659
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c475beea245c67090800000000000000
+      internalID: -8037019594802899124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_3
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 659
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a9efc61ec2735e0800000000000000
+      internalID: -1930024568597079509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_4
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 659
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6c731d89a8995f0800000000000000
+      internalID: -749415474030721298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_5
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 499
+        width: 102
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49ccf4ad203f5ac0800000000000000
+      internalID: -3864316982660904627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_6
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 499
+        width: 102
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062c866af48b24190800000000000000
+      internalID: -7979612937513287072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_7
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 499
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86d5b83e2c80b720800000000000000
+      internalID: 2859939893528090255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_8
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 489
+        width: 142
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f5146a798ec9370800000000000000
+      internalID: 8330789148755582743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_9
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 489
+        width: 142
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe919d8320bf481d0800000000000000
+      internalID: -3349276235894547985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_10
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 329
+        width: 132
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af8877f9479c5cf0800000000000000
+      internalID: -262168334354051166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_11
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 329
+        width: 112
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374c0158775fe5710800000000000000
+      internalID: 1684053204365526131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_12
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 329
+        width: 112
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9089e6d2ccb57ab20800000000000000
+      internalID: 3145583797235259401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_13
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 339
+        width: 132
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bfc7523c7b6d040800000000000000
+      internalID: 4672123712218921867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_14
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 339
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6eb5cf8ad961990800000000000000
+      internalID: -7415566387304995097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_15
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 179
+        width: 132
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4818f5b5f06c8ded0800000000000000
+      internalID: -2388941833060253308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_16
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 179
+        width: 102
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361b84c091b510f20800000000000000
+      internalID: 3387088557897724259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_17
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 169
+        width: 102
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f30817ea8b22d740800000000000000
+      internalID: 5175246797384713207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_18
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 169
+        width: 142
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13c1a5b944c6e2c0800000000000000
+      internalID: -4402615764849147108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_19
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 179
+        width: 122
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b026f0f9dde01560800000000000000
+      internalID: 7282582117764440247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_20
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 19
+        width: 142
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ba0028891664fa0800000000000000
+      internalID: -5816854561058411703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_21
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 9
+        width: 142
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05aa87755110964e0800000000000000
+      internalID: -1988056569333896624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_22
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 9
+        width: 142
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec1877d776da6830800000000000000
+      internalID: 4065297423859719404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_23
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 9
+        width: 132
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6bb04aaeadd98c0800000000000000
+      internalID: -3990792993470957854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Survival_items_24
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 9
+        width: 132
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58548a6f643efe690800000000000000
+      internalID: -7570582554661075579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Survival_items_0: -1689785516962510966
+      Survival_items_1: -6829719977538392807
+      Survival_items_10: -262168334354051166
+      Survival_items_11: 1684053204365526131
+      Survival_items_12: 3145583797235259401
+      Survival_items_13: 4672123712218921867
+      Survival_items_14: -7415566387304995097
+      Survival_items_15: -2388941833060253308
+      Survival_items_16: 3387088557897724259
+      Survival_items_17: 5175246797384713207
+      Survival_items_18: -4402615764849147108
+      Survival_items_19: 7282582117764440247
+      Survival_items_2: -8037019594802899124
+      Survival_items_20: -5816854561058411703
+      Survival_items_21: -1988056569333896624
+      Survival_items_22: 4065297423859719404
+      Survival_items_23: -3990792993470957854
+      Survival_items_24: -7570582554661075579
+      Survival_items_3: -1930024568597079509
+      Survival_items_4: -749415474030721298
+      Survival_items_5: -3864316982660904627
+      Survival_items_6: -7979612937513287072
+      Survival_items_7: 2859939893528090255
+      Survival_items_8: 8330789148755582743
+      Survival_items_9: -3349276235894547985
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
