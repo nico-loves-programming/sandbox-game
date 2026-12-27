@@ -8,4 +8,8 @@ public class ItemData : ScriptableObject
 
     [Header("Visuals")]
     public Sprite icon;
+
+    [Header("Stacking")]
+    [Min(1)]
+    public int maxStackSize = 999;
 }
