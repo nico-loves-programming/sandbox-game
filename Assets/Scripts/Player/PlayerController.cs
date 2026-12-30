@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private InventoryController inventoryController;
+    [SerializeField] private Animator animator;
 
     [Header("Movement")]
     [SerializeField] private float maxRunSpeed = 8f;
@@ -83,6 +84,7 @@ public class PlayerController : MonoBehaviour
         {
             moveInput = 0f;
             jumpBufferCounter = 0f;
+            UpdateWalkingAnimation();
             return;
         }
 
@@ -92,6 +94,8 @@ public class PlayerController : MonoBehaviour
 
         jumpBufferCounter -= Time.deltaTime;
         coyoteCounter -= Time.deltaTime;
+
+        UpdateWalkingAnimation();
     }
 
     private void FixedUpdate()
@@ -110,6 +114,14 @@ public class PlayerController : MonoBehaviour
         HandleGravity();
     }
 
+    private void UpdateWalkingAnimation()
+    {
+        if (animator == null) return;
+
+        bool isWalking = isGrounded && Mathf.Abs(moveInput) > 0.01f;
+        animator.SetBool("isWalking", isWalking);
+    }
+
     private void OnJumpPerformed(InputAction.CallbackContext ctx)
     {
         if (IsInventoryOpen) return;
@@ -123,10 +135,7 @@ public class PlayerController : MonoBehaviour
 
         if (isJumping && rb.linearVelocity.y > 0f)
         {
-            rb.linearVelocity = new Vector2(
-                rb.linearVelocity.x,
-                rb.linearVelocity.y * jumpCutMultiplier
-            );
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
         }
 
         isJumping = false;
@@ -154,13 +163,11 @@ public class PlayerController : MonoBehaviour
     private void HandleHorizontalMovement()
     {
         float targetSpeed = moveInput * maxRunSpeed;
-
         float rate = Mathf.Abs(targetSpeed) > 0.01f ? acceleration : deceleration;
 
         if (!isGrounded) rate *= airControl;
 
         float newX = Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime);
-
         rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
     }
 
@@ -191,13 +198,11 @@ public class PlayerController : MonoBehaviour
     private void CheckGround()
     {
         Bounds b = col.bounds;
-
         Vector2 size = new Vector2(b.size.x * 0.9f, b.size.y);
 
         RaycastHit2D hit = Physics2D.BoxCast(b.center, size, 0f, Vector2.down, groundCheckDistance, groundLayers);
 
         bool wasGrounded = isGrounded;
-
         isGrounded = hit.collider != null && rb.linearVelocity.y <= 0.01f;
 
         currentPlatform = isGrounded ? hit.collider.GetComponent<OneWayPlatform>() : null;

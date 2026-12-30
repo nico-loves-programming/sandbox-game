@@ -1,22 +1,72 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-[CreateAssetMenu(fileName = "NewBlock", menuName = "World/Block")]
-public class BlockData : ScriptableObject
+public class BlockWorldController : MonoBehaviour
 {
-    [Header("General")]
-    public string blockName;
+    [Header("References")]
+    [SerializeField] private Tilemap worldTilemap;
 
-    [Header("Visuals")]
-    public TileBase tile;
+    private readonly Dictionary<Vector3Int, BlockData> placedBlocks = new();
 
-    [Header("Mining")]
-    [Min(0.1f)]
-    public float hardness = 1f;
-    public ToolData requiredTool;
+    public Tilemap WorldTilemap => worldTilemap;
 
-    [Header("Drops")]
-    public ItemData dropItem;
-    [Min(0)]
-    public int dropAmount = 1;
+    private void Awake()
+    {
+        if (worldTilemap == null)
+        {
+            Debug.LogError("World Tilemap is missing!", this);
+            return;
+        }
+
+        InitializePlacedBlocks();
+    }
+
+    private void InitializePlacedBlocks()
+    {
+        placedBlocks.Clear();
+
+        BoundsInt bounds = worldTilemap.cellBounds;
+
+        foreach (Vector3Int position in bounds.allPositionsWithin)
+        {
+            TileBase tile = worldTilemap.GetTile(position);
+
+            if (tile == null) continue;
+
+            Debug.LogWarning($"Tile at {position} has no BlockData assigned.");
+        }
+    }
+
+    public bool SetBlock(Vector3Int position, BlockData blockData)
+    {
+        if (blockData == null || blockData.tile == null) return false;
+        if (worldTilemap.HasTile(position)) return false;
+
+        worldTilemap.SetTile(position, blockData.tile);
+        placedBlocks[position] = blockData;
+
+        return true;
+    }
+
+    public bool RemoveBlock(Vector3Int position)
+    {
+        if (!worldTilemap.HasTile(position)) return false;
+
+        worldTilemap.SetTile(position, null);
+        placedBlocks.Remove(position);
+
+        return true;
+    }
+
+    public BlockData GetBlock(Vector3Int position)
+    {
+        placedBlocks.TryGetValue(position, out BlockData blockData);
+        return blockData;
+    }
+
+    public bool HasBlock(Vector3Int position)
+    {
+        return worldTilemap.HasTile(position);
+    }
 }
