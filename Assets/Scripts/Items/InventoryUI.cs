@@ -14,6 +14,7 @@ public class InventoryUI : MonoBehaviour
         if (inventory != null)
         {
             inventory.OnInventoryChanged += RefreshUI;
+            RefreshUI();
         }
     }
 
@@ -40,9 +41,7 @@ public class InventoryUI : MonoBehaviour
         for (int i = 0; i < slotUIs.Length; i++)
         {
             int inventoryIndex = InventoryStartIndex + i;
-
             slotUIs[i].Initialize(inventoryIndex, inventory, dragController);
-
             slotUIs[i].SetHotkey("");
         }
 
