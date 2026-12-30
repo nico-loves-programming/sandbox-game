@@ -15,4 +15,7 @@ public class ItemData : ScriptableObject
 
     [Header("Tool")]
     public ToolData toolData;
+
+    [Header("Placeable Object")]
+    public PlaceableObjectData placeableObjectData;
 }

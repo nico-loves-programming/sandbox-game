@@ -10,4 +10,7 @@ public class RecipeData : ScriptableObject
     [Header("Output")]
     public ItemData outputItem;
     public int outputAmount = 1;
+
+    [Header("Crafting Station")]
+    public CraftingStationType requiredStation = CraftingStationType.None;
 }
