@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3ed446734538f04fa0d90915c006d39, type: 3}
-  m_Name: CopperAxe
+  m_Name: WoodenPickaxe
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
-  toolName: Copper Axe
-  toolType: 0
-  damage: 1
+  toolName: WoodenPickaxe
+  toolType: 1
+  damage: 3
   useCooldown: 0.8
   range: 2
-  power: 1
-  toolSprite: {fileID: 8649954989477895397, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
-  flipX: 1
+  power: 15
+  toolSprite: {fileID: 4715836015345518209, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
+  flipX: 0

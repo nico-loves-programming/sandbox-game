@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe2cf04df2a43699d8ae970788138aa, type: 3}
-  m_Name: CopperPickaxe
+  m_Name: WoodenPickaxe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Kupferspitzhacke
+  itemName: Wooden Pickaxe
   icon: {fileID: 4715836015345518209, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
   maxStackSize: 1
   toolData: {fileID: 11400000, guid: d12e99f02c744b840b40c51c6d03dfaa, type: 2}

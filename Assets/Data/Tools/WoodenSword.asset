@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3ed446734538f04fa0d90915c006d39, type: 3}
-  m_Name: CopperSword
+  m_Name: WoodenSword
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
-  toolName: Copper Sword
+  toolName: WoodenSword
   toolType: 2
   damage: 10
   useCooldown: 0.8
