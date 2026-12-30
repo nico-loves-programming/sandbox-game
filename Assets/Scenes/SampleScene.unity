@@ -1142,7 +1142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.028301895, g: 0.028301895, b: 0.028301895, a: 0.92941177}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1758,7 +1758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.028301895, g: 0.028301895, b: 0.028301895, a: 0.92941177}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7822,9 +7822,14 @@ MonoBehaviour:
   inventory: {fileID: 163237394901079243}
   canvas: {fileID: 1172815961}
   draggedItemIcon: {fileID: 1056119679}
+  draggedQuantityText: {fileID: 0}
   itemDropPrefab: {fileID: 3185627437619477712, guid: f73938caed2b6894585023f6b2560106, type: 3}
   playerTransform: {fileID: 421936636}
   dropOffset: 2
+  holdThreshold: 0.2
+  initialRepeatInterval: 0.15
+  acceleration: 0.9
+  minimumRepeatInterval: 0.025
 --- !u!1001 &3231017288363335292
 PrefabInstance:
   m_ObjectHideFlags: 0
