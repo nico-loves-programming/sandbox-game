@@ -220,4 +220,27 @@ public class Inventory : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
     }
+
+    public bool CanAddItem(ItemData itemData, int amount)
+    {
+        if (itemData == null || amount <= 0 || itemData.maxStackSize <= 0) return false;
+
+        int availableSpace = 0;
+
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsEmpty)
+            {
+                availableSpace += itemData.maxStackSize;
+            }
+            else if (slot.itemData == itemData)
+            {
+                availableSpace += itemData.maxStackSize - slot.quantity;
+            }
+
+            if (availableSpace >= amount) return true;
+        }
+
+        return false;
+    }
 }

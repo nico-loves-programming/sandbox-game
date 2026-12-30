@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe2cf04df2a43699d8ae970788138aa, type: 3}
-  m_Name: CopperAxe
+  m_Name: WoodenSword
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Kupferaxt
-  icon: {fileID: 8649954989477895397, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
+  itemName: Wooden Sword
+  icon: {fileID: -677362734113526057, guid: 4f86ae9d47f165941a7c7c2b3b3e4ad9, type: 3}
   maxStackSize: 1
-  toolData: {fileID: 11400000, guid: befea3db2f2d9c643aa0ebf84613c829, type: 2}
+  toolData: {fileID: 11400000, guid: 2a600c5eea45bf140b8ed60c99afaf4e, type: 2}
