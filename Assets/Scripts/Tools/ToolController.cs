@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class ToolController : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class ToolController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private InventoryController inventoryController;
+    [SerializeField] private BlockMiningController blockMiningController;
+    [SerializeField] private Camera worldCamera;
 
     [Header("Equipped Tool")]
     [SerializeField] private ToolData equippedTool;
@@ -115,28 +118,42 @@ public class ToolController : MonoBehaviour
 
     public void OnToolHit()
     {
-        if (IsInventoryOpen) return;
-        if (equippedTool == null) return;
+        if (IsInventoryOpen || equippedTool == null) return;
+        if (Mouse.current == null) return;
 
-        Vector2 hitPosition = transform.position;
+        Camera cameraToUse = worldCamera != null ? worldCamera : Camera.main;
+        if (cameraToUse == null) return;
 
-        float direction = transform.localScale.x >= 0 ? 1f : -1f;
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector3 worldPosition = cameraToUse.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, Mathf.Abs(cameraToUse.transform.position.z - transform.position.z)));
 
-        hitPosition += Vector2.right * direction * equippedTool.range;
+        Vector2 hitPosition = worldPosition;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(
-            hitPosition,
-            0.5f
-        );
+        float distance = Vector2.Distance(transform.position, hitPosition);
+
+        if (distance > equippedTool.range)
+        {
+            Debug.Log("Target is out of tool range.");
+            return;
+        }
+
+        // Existing resource mining
+        Collider2D[] hits = Physics2D.OverlapCircleAll(hitPosition, 0.5f);
 
         foreach (Collider2D hit in hits)
         {
-            ResourceNode resourceNode = hit.GetComponent<ResourceNode>();
+            ResourceNode resourceNode = hit.GetComponentInParent<ResourceNode>();
 
-            if (resourceNode == null) continue;
-
-            resourceNode.TakeDamage(equippedTool);
+            if (resourceNode != null)
+            {
+                resourceNode.TakeDamage(equippedTool);
+            }
         }
+
+        // Tilemap block mining
+        if (blockMiningController == null) return;
+
+        blockMiningController.TryMineBlock(hitPosition, equippedTool);
     }
 
     public void UnequipTool()

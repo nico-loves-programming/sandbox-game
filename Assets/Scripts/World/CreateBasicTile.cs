@@ -1,22 +1,19 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-[CreateAssetMenu(fileName = "NewBlock", menuName = "World/Block")]
-public class BlockData : ScriptableObject
+public static class CreateBasicTile
 {
-    [Header("General")]
-    public string blockName;
+    [MenuItem("Assets/Create/World/Basic Tile")]
+    private static void CreateTile()
+    {
+        Tile tile = ScriptableObject.CreateInstance<Tile>();
 
-    [Header("Visuals")]
-    public TileBase tile;
+        string path = AssetDatabase.GenerateUniqueAssetPath("Assets/Tiles/NewTile.asset");
 
-    [Header("Mining")]
-    [Min(0.1f)]
-    public float hardness = 1f;
-    public ToolData requiredTool;
+        AssetDatabase.CreateAsset(tile, path);
+        AssetDatabase.SaveAssets();
 
-    [Header("Drops")]
-    public ItemData dropItem;
-    [Min(0)]
-    public int dropAmount = 1;
+        Selection.activeObject = tile;
+    }
 }
