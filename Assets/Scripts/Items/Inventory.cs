@@ -114,4 +114,46 @@ public class Inventory : MonoBehaviour
 
         return true;
     }
+
+
+    public bool SwapSlots(int firstIndex, int secondIndex)
+    {
+        if (firstIndex < 0 || firstIndex >= slots.Count) return false;
+        if (secondIndex < 0 || secondIndex >= slots.Count) return false;
+
+        if (firstIndex == secondIndex) return false;
+
+        InventorySlot firstSlot = slots[firstIndex];
+        InventorySlot secondSlot = slots[secondIndex];
+
+        ItemData tempItem = firstSlot.itemData;
+        int tempQuantity = firstSlot.quantity;
+
+        firstSlot.itemData = secondSlot.itemData;
+        firstSlot.quantity = secondSlot.quantity;
+
+        secondSlot.itemData = tempItem;
+        secondSlot.quantity = tempQuantity;
+
+        OnInventoryChanged?.Invoke();
+
+        return true;
+    }
+
+    public bool RemoveAllFromSlot(int slotIndex)
+    {
+        if (slotIndex < 0 || slotIndex >= slots.Count)
+            return false;
+
+        InventorySlot slot = slots[slotIndex];
+
+        if (slot.IsEmpty)
+            return false;
+
+        slot.Clear();
+
+        OnInventoryChanged?.Invoke();
+
+        return true;
+    }
 }

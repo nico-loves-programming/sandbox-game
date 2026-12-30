@@ -25,11 +25,15 @@ public class HotbarController : MonoBehaviour
         if (selectHotbarSlotAction == null)
         {
             Debug.LogError("Hotbar input action is missing.");
-            return;
+        }
+        else
+        {
+            selectHotbarSlotAction.action.Enable();
+            selectHotbarSlotAction.action.performed += OnHotbarSlotSelected;
         }
 
-        selectHotbarSlotAction.action.Enable();
-        selectHotbarSlotAction.action.performed += OnHotbarSlotSelected;
+        if (inventory != null)
+            inventory.OnInventoryChanged += RefreshSelectedSlot;
     }
 
     private void Start()
@@ -39,10 +43,14 @@ public class HotbarController : MonoBehaviour
 
     private void OnDisable()
     {
-        if (selectHotbarSlotAction == null) return;
+        if (selectHotbarSlotAction != null)
+        {
+            selectHotbarSlotAction.action.performed -= OnHotbarSlotSelected;
+            selectHotbarSlotAction.action.Disable();
+        }
 
-        selectHotbarSlotAction.action.performed -= OnHotbarSlotSelected;
-        selectHotbarSlotAction.action.Disable();
+        if (inventory != null)
+            inventory.OnInventoryChanged -= RefreshSelectedSlot;
     }
 
     private void OnHotbarSlotSelected(InputAction.CallbackContext ctx)
@@ -72,5 +80,12 @@ public class HotbarController : MonoBehaviour
         toolEquipper.SelectInventorySlot(selectedSlotIndex);
 
         OnSelectedSlotChanged?.Invoke(selectedSlotIndex);
+    }
+
+    private void RefreshSelectedSlot()
+    {
+        if (toolEquipper == null) return;
+
+        toolEquipper.SelectInventorySlot(selectedSlotIndex);
     }
 }

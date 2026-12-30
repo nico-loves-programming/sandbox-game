@@ -6,6 +6,7 @@ public class HotbarUI : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private HotbarController hotbarController;
     [SerializeField] private InventorySlotUI[] hotbarSlotUIs;
+    [SerializeField] private InventoryDragController dragController;
 
     private void OnEnable()
     {
@@ -22,7 +23,17 @@ public class HotbarUI : MonoBehaviour
 
     private void Start()
     {
-        RefreshUI();
+        if (inventory == null || inventory.Slots.Count < 10)
+        {
+            Debug.LogError("Inventory must contain at least 10 slots.");
+            return;
+        }
+
+        if (hotbarSlotUIs == null || hotbarSlotUIs.Length != 10)
+        {
+            Debug.LogError("Hotbar UI must contain exactly 10 slots.");
+            return;
+        }
 
         string[] hotkeys =
         {
@@ -32,8 +43,12 @@ public class HotbarUI : MonoBehaviour
 
         for (int i = 0; i < hotbarSlotUIs.Length; i++)
         {
+            hotbarSlotUIs[i].Initialize(i, inventory, dragController);
+
             hotbarSlotUIs[i].SetHotkey(hotkeys[i]);
         }
+
+        RefreshUI();
 
         if (hotbarController != null)
         {
@@ -56,10 +71,7 @@ public class HotbarUI : MonoBehaviour
 
     private void RefreshUI()
     {
-        if (inventory == null || hotbarSlotUIs == null)
-        {
-            return;
-        }
+        if (inventory == null || hotbarSlotUIs == null) return;
 
         int slotCount = Mathf.Min(hotbarSlotUIs.Length, 10);
 
@@ -71,10 +83,7 @@ public class HotbarUI : MonoBehaviour
 
     private void UpdateSelection(int selectedIndex)
     {
-        if (hotbarSlotUIs == null)
-        {
-            return;
-        }
+        if (hotbarSlotUIs == null) return;
 
         for (int i = 0; i < hotbarSlotUIs.Length; i++)
         {
