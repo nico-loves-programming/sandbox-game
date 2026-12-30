@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510ef9784d794165942d4a82453665c7, type: 3}
+  m_Name: WorkbenchPlacableData
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableObjectData
+  prefab: {fileID: 3941729704658477599, guid: 2dd3a76df0ff08e49befc01aa2e6cc26, type: 3}

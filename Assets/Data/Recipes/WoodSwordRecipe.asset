@@ -17,3 +17,4 @@ MonoBehaviour:
     amount: 15
   outputItem: {fileID: 11400000, guid: 31b7070dc941cbe448fb216f1e3352f5, type: 2}
   outputAmount: 1
+  requiredStation: 1

@@ -6,6 +6,7 @@ public class CraftingUI : MonoBehaviour
     [Header("References")]
     [SerializeField] private CraftingController craftingController;
     [SerializeField] private Inventory inventory;
+    [SerializeField] private CraftingStationDetector stationDetector;
     [SerializeField] private Transform recipeContainer;
     [SerializeField] private CraftingRecipeUI recipePrefab;
     [SerializeField] private CraftingDetailsUI detailsUI;
@@ -21,6 +22,9 @@ public class CraftingUI : MonoBehaviour
     {
         if (inventory != null)
             inventory.OnInventoryChanged += RefreshUI;
+
+        if (stationDetector != null)
+            stationDetector.OnStationChanged += HandleStationChanged;
 
         if (isInitialized)
             RefreshUI();
@@ -46,6 +50,9 @@ public class CraftingUI : MonoBehaviour
     {
         if (inventory != null)
             inventory.OnInventoryChanged -= RefreshUI;
+
+        if (stationDetector != null)
+            stationDetector.OnStationChanged -= HandleStationChanged;
     }
 
     private void BuildRecipeList()
@@ -64,6 +71,11 @@ public class CraftingUI : MonoBehaviour
 
             recipeUIs.Add(recipeUI);
         }
+    }
+
+    private void HandleStationChanged(CraftingStationType stationType)
+    {
+        RefreshUI();
     }
 
     private void HandleRecipeHover(RecipeData recipe)

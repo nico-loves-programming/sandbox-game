@@ -5,6 +5,7 @@ public class CraftingController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Inventory inventory;
+    [SerializeField] private CraftingStationDetector stationDetector;
 
     [Header("Recipes")]
     [SerializeField] private List<RecipeData> recipes = new();
@@ -16,6 +17,7 @@ public class CraftingController : MonoBehaviour
         if (inventory == null || recipe == null) return false;
         if (recipe.outputItem == null || recipe.outputAmount <= 0) return false;
         if (recipe.ingredients == null || recipe.ingredients.Count == 0) return false;
+        if (!HasRequiredStation(recipe)) return false;
 
         Dictionary<ItemData, int> requiredItems = GetRequiredItems(recipe);
 
@@ -58,6 +60,19 @@ public class CraftingController : MonoBehaviour
         Debug.Log($"Successfully crafted {recipe.outputAmount}x {recipe.outputItem.name}.");
 
         return true;
+    }
+
+    public bool HasRequiredStation(RecipeData recipe)
+    {
+        if (recipe == null) return false;
+
+        if (recipe.requiredStation == CraftingStationType.None)
+            return true;
+
+        if (stationDetector == null)
+            return false;
+
+        return stationDetector.CurrentStationType == recipe.requiredStation;
     }
 
     private Dictionary<ItemData, int> GetRequiredItems(RecipeData recipe)
