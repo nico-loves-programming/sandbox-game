@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference downAction;
 
+    [Header("References")]
+    [SerializeField] private InventoryController inventoryController;
+
     [Header("Movement")]
     [SerializeField] private float maxRunSpeed = 8f;
     [SerializeField] private float acceleration = 60f;
@@ -39,14 +42,19 @@ public class PlayerController : MonoBehaviour
     private float defaultGravityScale;
     private float jumpBufferCounter;
     private float coyoteCounter;
+
     private bool isGrounded;
     private bool isJumping;
+
     private OneWayPlatform currentPlatform;
+
+    private bool IsInventoryOpen => inventoryController != null && inventoryController.IsInventoryOpen;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+
         defaultGravityScale = rb.gravityScale;
         rb.freezeRotation = true;
     }
@@ -71,7 +79,15 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (IsInventoryOpen)
+        {
+            moveInput = 0f;
+            jumpBufferCounter = 0f;
+            return;
+        }
+
         moveInput = moveAction.action.ReadValue<Vector2>().x;
+
         HandleFlip();
 
         jumpBufferCounter -= Time.deltaTime;
@@ -81,6 +97,14 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         CheckGround();
+
+        if (IsInventoryOpen)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            HandleGravity();
+            return;
+        }
+
         HandleHorizontalMovement();
         HandleJump();
         HandleGravity();
@@ -88,20 +112,30 @@ public class PlayerController : MonoBehaviour
 
     private void OnJumpPerformed(InputAction.CallbackContext ctx)
     {
+        if (IsInventoryOpen) return;
+
         jumpBufferCounter = jumpBufferTime;
     }
 
     private void OnJumpCanceled(InputAction.CallbackContext ctx)
     {
+        if (IsInventoryOpen) return;
+
         if (isJumping && rb.linearVelocity.y > 0f)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
+            rb.linearVelocity = new Vector2(
+                rb.linearVelocity.x,
+                rb.linearVelocity.y * jumpCutMultiplier
+            );
         }
+
         isJumping = false;
     }
 
     private void OnDownPerformed(InputAction.CallbackContext ctx)
     {
+        if (IsInventoryOpen) return;
+
         if (isGrounded && currentPlatform != null)
         {
             StartCoroutine(DropThrough(currentPlatform));
@@ -120,10 +154,13 @@ public class PlayerController : MonoBehaviour
     private void HandleHorizontalMovement()
     {
         float targetSpeed = moveInput * maxRunSpeed;
+
         float rate = Mathf.Abs(targetSpeed) > 0.01f ? acceleration : deceleration;
+
         if (!isGrounded) rate *= airControl;
 
         float newX = Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, rate * Time.fixedDeltaTime);
+
         rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
     }
 
@@ -132,6 +169,7 @@ public class PlayerController : MonoBehaviour
         if (jumpBufferCounter > 0f && coyoteCounter > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpVelocity);
+
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
             isJumping = true;
@@ -141,6 +179,7 @@ public class PlayerController : MonoBehaviour
     private void HandleGravity()
     {
         bool falling = rb.linearVelocity.y < 0f;
+
         rb.gravityScale = falling ? defaultGravityScale * fallGravityMultiplier : defaultGravityScale;
 
         if (rb.linearVelocity.y < -maxFallSpeed)
@@ -152,16 +191,21 @@ public class PlayerController : MonoBehaviour
     private void CheckGround()
     {
         Bounds b = col.bounds;
+
         Vector2 size = new Vector2(b.size.x * 0.9f, b.size.y);
+
         RaycastHit2D hit = Physics2D.BoxCast(b.center, size, 0f, Vector2.down, groundCheckDistance, groundLayers);
 
         bool wasGrounded = isGrounded;
+
         isGrounded = hit.collider != null && rb.linearVelocity.y <= 0.01f;
+
         currentPlatform = isGrounded ? hit.collider.GetComponent<OneWayPlatform>() : null;
 
         if (isGrounded)
         {
             coyoteCounter = coyoteTime;
+
             if (!wasGrounded) isJumping = false;
         }
     }
@@ -169,8 +213,11 @@ public class PlayerController : MonoBehaviour
     private IEnumerator DropThrough(OneWayPlatform platform)
     {
         Collider2D platformCol = platform.Collider;
+
         Physics2D.IgnoreCollision(col, platformCol, true);
+
         yield return new WaitForSeconds(dropThroughTime);
+
         Physics2D.IgnoreCollision(col, platformCol, false);
     }
 }

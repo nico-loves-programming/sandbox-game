@@ -6,6 +6,9 @@ public class ToolController : MonoBehaviour
     [Header("Input Actions")]
     [SerializeField] private InputActionReference useToolAction;
 
+    [Header("References")]
+    [SerializeField] private InventoryController inventoryController;
+
     [Header("Equipped Tool")]
     [SerializeField] private ToolData equippedTool;
 
@@ -26,6 +29,9 @@ public class ToolController : MonoBehaviour
 
     public ToolData EquippedTool => equippedTool;
 
+    private bool IsInventoryOpen =>
+        inventoryController != null && inventoryController.IsInventoryOpen;
+
     private void OnEnable()
     {
         useToolAction.action.Enable();
@@ -38,14 +44,16 @@ public class ToolController : MonoBehaviour
     {
         useToolAction.action.performed -= OnUseToolPerformed;
         useToolAction.action.canceled -= OnUseToolCanceled;
+
         useToolAction.action.Disable();
 
-        isSwinging = false;
-        toolVisual.HideTool();
+        StopToolUse();
     }
 
     private void OnUseToolPerformed(InputAction.CallbackContext ctx)
     {
+        if (IsInventoryOpen) return;
+
         isUseHeld = true;
         UseTool();
     }
@@ -57,6 +65,12 @@ public class ToolController : MonoBehaviour
 
     private void Update()
     {
+        if (IsInventoryOpen)
+        {
+            StopToolUse();
+            return;
+        }
+
         if (!isUseHeld) return;
         if (isSwinging) return;
         if (Time.time < nextUseTime) return;
@@ -76,6 +90,7 @@ public class ToolController : MonoBehaviour
 
     public void UseTool()
     {
+        if (IsInventoryOpen) return;
         if (equippedTool == null) return;
         if (!isUseHeld) return;
         if (isSwinging) return;
@@ -85,6 +100,7 @@ public class ToolController : MonoBehaviour
         nextUseTime = Time.time + equippedTool.useCooldown;
 
         toolVisual.ShowTool();
+
         toolAnimator.ResetTrigger("Swing");
         toolAnimator.SetTrigger("Swing");
 
@@ -99,6 +115,7 @@ public class ToolController : MonoBehaviour
 
     public void OnToolHit()
     {
+        if (IsInventoryOpen) return;
         if (equippedTool == null) return;
 
         Vector2 hitPosition = transform.position;
@@ -107,7 +124,10 @@ public class ToolController : MonoBehaviour
 
         hitPosition += Vector2.right * direction * equippedTool.range;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(hitPosition, 0.5f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            hitPosition,
+            0.5f
+        );
 
         foreach (Collider2D hit in hits)
         {
@@ -122,11 +142,20 @@ public class ToolController : MonoBehaviour
     public void UnequipTool()
     {
         equippedTool = null;
+
+        StopToolUse();
+
+        Debug.Log("Unequipped tool");
+    }
+
+    private void StopToolUse()
+    {
         isUseHeld = false;
         isSwinging = false;
 
-        toolVisual.HideTool();
-
-        Debug.Log("Unequipped tool");
+        if (toolVisual != null)
+        {
+            toolVisual.HideTool();
+        }
     }
 }
